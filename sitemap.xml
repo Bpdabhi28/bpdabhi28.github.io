@@ -2,42 +2,43 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url>
-    <loc>https://bpdabhi28.github.io/</loc>
+    <loc>https://www.gurujikipathasala.com/</loc>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://bpdabhi28.github.io/about.html</loc>
+    <loc>https://www.gurujikipathasala.com/about.html</loc>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://bpdabhi28.github.io/contact.html</loc>
+    <loc>https://www.gurujikipathasala.com/contact.html</loc>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://bpdabhi28.github.io/faq.html</loc>
+    <loc>https://www.gurujikipathasala.com/faq.html</loc>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://bpdabhi28.github.io/pricing.html</loc>
+    <loc>https://www.gurujikipathasala.com/pricing.html</loc>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://bpdabhi28.github.io/privacy.html</loc>
+    <loc>https://www.gurujikipathasala.com/privacy.html</loc>
     <priority>0.5</priority>
   </url>
 
   <url>
-    <loc>https://bpdabhi28.github.io/terms.html</loc>
+    <loc>https://www.gurujikipathasala.com/terms.html</loc>
     <priority>0.5</priority>
   </url>
 
-<url>
-<loc>https://bpdabhi28.github.io/refund.html</loc>
-<priority>0.5</priority>
-</url>
+  <url>
+    <loc>https://www.gurujikipathasala.com/refund.html</loc>
+    <priority>0.5</priority>
+  </url>
+
 </urlset>
