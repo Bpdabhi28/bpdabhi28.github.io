@@ -142,75 +142,7 @@ footer{
 गुरुजी की पाठशाला • अध्ययन करें – सफलता प्राप्त करें।
 </footer>
 
-<script>
-const API_URL =
-"https://api.github.com/repos/Bpdabhi28/bpdabhi28.github.io/contents/Purane-Current-Affairs";
 
-async function loadOldPDFs(){
-  const status = document.getElementById("pdfStatus");
-  const list = document.getElementById("pdfList");
-
-  try{
-    const response = await fetch(API_URL);
-
-    if(!response.ok){
-      throw new Error("GitHub फोल्डर नहीं मिला या सूची उपलब्ध नहीं है।");
-    }
-
-    const files = await response.json();
-
-    const pdfs = files
-      .filter(file =>
-        file.type === "file" &&
-        file.name.toLowerCase().endsWith(".pdf")
-      )
-      .sort((a,b) => {
-        const dateA = a.name.match(/(\d{2})-(\d{2})-(\d{4})/);
-        const dateB = b.name.match(/(\d{2})-(\d{2})-(\d{4})/);
-
-        if(dateA && dateB){
-          const valueA = dateA[3]+dateA[2]+dateA[1];
-          const valueB = dateB[3]+dateB[2]+dateB[1];
-          return valueB.localeCompare(valueA);
-        }
-        return b.name.localeCompare(a.name);
-      });
-
-    if(pdfs.length === 0){
-      status.textContent =
-        "अभी इस फोल्डर में कोई PDF अपलोड नहीं की गई है।";
-      return;
-    }
-
-    status.textContent =
-      "कुल " + pdfs.length + " पुरानी PDF उपलब्ध हैं।";
-
-    pdfs.forEach(file => {
-      const item = document.createElement("div");
-      item.className = "pdf-item";
-
-      const name = document.createElement("strong");
-      name.textContent = "📄 " + file.name;
-
-      const link = document.createElement("a");
-      link.href = file.download_url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "📥 PDF देखें / डाउनलोड करें";
-
-      item.appendChild(name);
-      item.appendChild(link);
-      list.appendChild(item);
-    });
-
-  }catch(error){
-    status.textContent =
-      "PDF सूची लोड नहीं हो सकी। कृपया इंटरनेट और GitHub फोल्डर की सेटिंग जाँचें।";
-  }
-}
-
-loadOldPDFs();
-</script>
 
 </body>
 </html>
