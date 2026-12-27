@@ -78,19 +78,39 @@ text-align:center;
 
 .grid a:hover{background:#102e5d}
 
-.today{
-background:#e7f2ff;
-border-left:5px solid #1765b1;
+.main-folders{
+max-width:900px;
+margin:20px auto;
+padding:0 14px;
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:14px;
 }
-
-.today a{
+.folder-card{
+background:#fff;
+border-radius:12px;
+padding:18px 12px;
+text-align:center;
+box-shadow:0 2px 8px #12346b18;
+border-top:5px solid #1765b1;
+}
+.folder-card h2{font-size:18px;margin:0 0 10px}
+.folder-card a{
 display:inline-block;
 background:#1765b1;
 color:white;
-padding:12px 18px;
+padding:11px 14px;
 border-radius:8px;
 text-decoration:none;
 font-weight:bold;
+}
+.folder-card.old{border-top-color:#24558d}
+.folder-card.old a{background:#24558d}
+@media(max-width:520px){
+ .main-folders{gap:9px;padding:0 10px}
+ .folder-card{padding:14px 8px}
+ .folder-card h2{font-size:16px}
+ .folder-card a{font-size:13px;padding:10px 8px}
 }
 
 .date-line{
@@ -126,90 +146,42 @@ font-weight:bold;
 .footer-links a:hover{
 text-decoration:underline;
 }
+
+.site-logo{display:block;width:120px;height:120px;max-width:42vw;object-fit:contain;margin:0 auto 12px;visibility:visible;opacity:1;}
 </style>
 </head>
 
 <body>
 
 <div class="logo-section">
-<img src="modi-logo.png?v=3"
-alt="गुरुजी की पाठशाला लोगो">
+<img src="guruji-website-logo.jpg" alt="गुरुजी की पाठशाला लोगो" class="site-logo">
 </div>
 
+<section class="main-folders" aria-label="मुख्य करेंट अफेयर्स फोल्डर">
+  <div class="folder-card">
+    <h2>📘 आज के Current Affairs</h2>
+    <a id="todayPdfButton" href="Aaj-Ke-Current-Affairs/today.txt" target="_blank" rel="noopener noreferrer">आज की PDF देखें</a>
+  </div>
+  <div class="folder-card old">
+    <h2>📂 पुराने Current Affairs</h2>
+    <a href="archive.html">पुरानी PDF देखें</a>
+  </div>
+</section>
+
 <header>
+<img src="guruji-website-logo.jpg" alt="गुरुजी की पाठशाला लोगो" class="site-logo">
 <h1>Guruji Ki Pathasala</h1>
 <p>गुरुजी की पाठशाला</p>
 <p>शिक्षा | हिंदी करेंट अफेयर्स | सामान्य ज्ञान</p>
 </header>
 
 <main>
-
 <section class="card">
 <h2>🙏 गुरुजी की पाठशाला में आपका स्वागत है</h2>
 <p>
-विद्यार्थियों के लिए हिंदी करेंट अफेयर्स,
-सामान्य ज्ञान और प्रतियोगी परीक्षाओं की
-उपयोगी अध्ययन सामग्री।
+विद्यार्थियों के लिए हिंदी करेंट अफेयर्स और प्रतियोगी परीक्षाओं की उपयोगी अध्ययन सामग्री।
 </p>
 </section>
-
-<section class="card today">
-<h2>📅 आज के करेंट अफेयर्स</h2>
-
-<p class="date-line">
-दिनांक: 24/12/2026<br>
-According To: 23/12/2026
-</p>
-
-<p>आज के छह प्रमुख करेंट अफेयर्स और उनकी अध्ययन सामग्री यहाँ पढ़ें।</p>
-
-<a href="current-affairs.html">
-आज के करेंट अफेयर्स पढ़ें
-</a>
-</section>
-
-<section class="card">
-<h2>📚 सात अध्ययन भाग</h2>
-
-<div class="grid">
-
-<a href="current-affairs.html">
-📰 सम्पूर्ण करेंट अफेयर्स
-</a>
-
-<a href="mcq.html">
-📝 MCQ प्रश्न
-</a>
-
-<a href="oneliner.html">
-🔹 One Liner प्रश्न
-</a>
-
-<a href="assertion.html">
-⚖️ कथन आधारित प्रश्न
-</a>
-
-<a href="match-pairs.html">
-🔗 जोड़ी मिलान प्रश्न
-</a>
-
-<a href="important-questions.html">
-⭐ महत्वपूर्ण प्रश्न
-</a>
-
-<a href="general-knowledge.html">
-🌍 सामान्य ज्ञान
-</a>
-
-</div>
-</section>
-
-<section class="card">
-<h2>📂 पुराने करेंट अफेयर्स</h2>
-<p>तारीख के अनुसार सभी पुराने करेंट अफेयर्स PDF देखें और डाउनलोड करें।</p>
-<a href="archive.html">📥 पुराने करेंट अफेयर्स PDF देखें</a>
-</section>
-
 </main>
 
 <footer>
@@ -229,5 +201,18 @@ According To: 23/12/2026
 
 </footer>
 
+<script>
+fetch('Aaj-Ke-Current-Affairs/today.txt', {cache:'no-store'})
+  .then(response => { if (!response.ok) throw new Error('PDF link unavailable'); return response.text(); })
+  .then(text => {
+    const url = text.trim();
+    if (/^https:\/\//i.test(url)) {
+      document.getElementById('todayPdfButton').href = url;
+    }
+  })
+  .catch(() => {
+    document.getElementById('todayPdfButton').textContent = 'आज की PDF उपलब्ध नहीं है';
+  });
+</script>
 </body>
 </html>
